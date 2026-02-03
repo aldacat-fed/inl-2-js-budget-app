@@ -4,9 +4,39 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Budget-app</title>
+    <title>Budget App</title>
   </head>
   <body>
+    <main class="container">
+      <h1>Budget App</h1>
+
+      <section>
+        <h2>Balans</h2>
+        <p id="balance">0 kr</p>
+      </section>
+
+      <form id="budget-form">
+        <input type="text" id="description" placeholder="Beskrivning" required/>
+        <input type="number" id="amount" placeholder="Belopp" required/>
+
+        <select id="category">
+          <option value="Mat">Mat</option>
+          <option value="Hyra">Hyra</option>
+          <option value="Transport">Transport</option>
+          <option value="Nöje">Nöje</option>
+          <option value="Övrigt">Övrigt</option>
+        </select>
+
+        <select id="type">
+          <option value="income">Inkomst</option>
+          <option value="expense">Utgifter</option>
+        </select>
+
+        <button type="submit">Lägg till</button>
+      </form>
+
+      <ul id="budget-list"></ul>
+    </main>
     
     <script type="module" src="/src/main.ts"></script>
   </body>

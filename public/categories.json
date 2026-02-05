@@ -1,8 +1,18 @@
 [
-  "Mat",
   "Hyra",
+  "Försäkringar",
+  "Skulder",
+  "Mat",
   "Transport",
+  "Hälsa",
+  "Kläder",
   "Nöje",
+  "Resor",
+  "Gåvor",
+  "Sparande",
+  "Investeringar",
   "Lön",
-  "Övrigt"
+  "Studiebidrag",
+  "Övriga inkomster",
+  "Övriga utgifter"
 ]

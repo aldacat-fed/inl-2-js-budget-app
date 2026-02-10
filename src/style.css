@@ -141,6 +141,13 @@ form button:hover {
   text-decoration: underline;
 }
 
+.empty {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
 /* =========================
    RESPONSIVT (MOBIL)
 ========================= */

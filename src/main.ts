@@ -1,34 +1,39 @@
-// @ts-nocheck // Ignore TypeScript errors for this file
 import './style.css'
+import type { BudgetItem, BudgetList } from './models';
 
-const form = document.getElementById("budget-form");
-const list = document.getElementById("budget-list");
-const balanceE1 = document.getElementById("balance");
-const categorySelect = document.getElementById("category");
+const form = document.getElementById("budget-form") as HTMLFormElement;
+const list = document.getElementById("budget-list") as HTMLUListElement;
+const balanceE1 = document.getElementById("balance") as HTMLParagraphElement;
+const categorySelect = document.getElementById("category") as HTMLSelectElement;
+const emptyMessage = document.getElementById("empty-message") as HTMLParagraphElement;
+
+const descriptionInput = document.getElementById("description") as HTMLInputElement;
+const amountInput = document.getElementById("amount") as HTMLInputElement;
+const typeSelect = document.getElementById("type") as HTMLSelectElement;
 
 /* =====================
    State + Local Storage
 ===================== */
-let budgetItems = JSON.parse(localStorage.getItem("budget")) || [];
+let budgetItems: BudgetList = JSON.parse(
+  localStorage.getItem("budget") || "[]"
+);
 
 /* =====================
    Hämta kategorier från JSON
 ===================== */
 fetch("categories.json")
   .then(function (response) {
-    console.log("FETCH STATUS:", response.status);
     return response.json();
   })
-  .then(function (categories) {
-    console.log("KATEGORIER:", categories);
-    categories.forEach(function (category) {
+  .then((categories: string[]) => {
+    categories.forEach(function (category: string) {
       const option = document.createElement("option");
       option.value = category;
       option.textContent = category;
       categorySelect.appendChild(option);
     });
   })
-  .catch(function (error) {
+  .catch((error) => {
     console.error("Fel vid hämtning av kategorier:", error);
     
   });
@@ -36,21 +41,16 @@ fetch("categories.json")
 /* =====================
    Lägg till post
 ===================== */
-form.addEventListener("submit", function(e) {
+form.addEventListener("submit", (e: SubmitEvent) => {
   e.preventDefault();
-  
-  const description = document.getElementById("description").value;
-  const amount = Number(document.getElementById("amount").value);
-  const category = categorySelect.value;
-  const type = document.getElementById("type").value;
 
-  const item = {
+  const item: BudgetItem = {
     id: Date.now(),
-    description: description,
-    amount: amount,
-    category: category,
-    type: type,
-  }
+    description: descriptionInput.value,
+    amount: Number(amountInput.value),
+    category: categorySelect.value,
+    type: typeSelect.value as "income" | "expense",
+  };
 
   budgetItems.push(item);
   saveLocalStorage();
@@ -61,23 +61,26 @@ form.addEventListener("submit", function(e) {
 /* =====================
    Rendera lista
 ===================== */
-function render() {
+function render(): void {
   list.innerHTML = "";
 
-  budgetItems.forEach(function (item){
+  budgetItems.forEach((item: BudgetItem) => {
     const li = document.createElement("li");
     li.className = "budget-item";
 
-    li.innerHTML = `
-      <span>
-       ${item.description} (${item.category})
-       ${item.type === "expense" ? "-" : "+"}${item.amount} kr
-      </span>
-      <button onclick="removeItem(${item.id})">Ta bort</button>
-    `;
+    const span = document.createElement("span");
+    span.textContent = `${item.description} (${item.category}) ${item.type === "expense" ? "-" : "+"}${item.amount} kr`;
 
+    const button = document.createElement("button");
+    button.textContent = "Ta bort";
+    button.addEventListener("click", () => removeItem(item.id));
+
+    li.appendChild(span);
+    li.appendChild(button);
     list.appendChild(li);
   });
+
+  emptyMessage.style.display = budgetItems.length === 0 ? "block" : "none";
 
   updateBalance();
 }
@@ -85,7 +88,7 @@ function render() {
 /* =====================
    Radera post
 ===================== */
-function removeItem(id) {
+function removeItem(id: number): void {
   budgetItems = budgetItems.filter(function(item) {
     return item.id !== id;
   });
@@ -94,15 +97,13 @@ function removeItem(id) {
   render();
 }
 
-window.removeItem = removeItem;
-
 /* =====================
    Beräkna balans
 ===================== */
-function updateBalance() {
+function updateBalance(): void {
   let balance = 0;
 
-  budgetItems.forEach(function(item) {
+  budgetItems.forEach((item: BudgetItem) => {
     balance += item.type === "income" ? item.amount : -item.amount;
   });
 
@@ -113,7 +114,7 @@ function updateBalance() {
 /* =====================
    Spara i localStorage
 ===================== */
-function saveLocalStorage() {
+function saveLocalStorage(): void {
   localStorage.setItem("budget", JSON.stringify(budgetItems));
 }
 

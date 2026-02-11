@@ -1,4 +1,4 @@
-export interface BudgetItem {
+export interface IBudgetItem {
   id: number;
   description: string;
   amount: number;
@@ -6,4 +6,4 @@ export interface BudgetItem {
   type: "income" | "expense";
 }
 
-export type BudgetList = BudgetItem[];
+export type BudgetList = IBudgetItem[];

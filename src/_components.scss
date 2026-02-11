@@ -1,0 +1,115 @@
+@use "./variables";
+
+/* =========================
+   TITLAR
+========================= */
+h1 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+h3 {
+  margin: 24px 0 12px;
+}
+
+// Balans
+#balance {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.positive {
+  color: variables.$green;
+}
+
+.negative {
+  color: variables.$red;
+}
+
+/* =========================
+   FORMULÄR
+========================= */
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+
+  input,
+  select {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid variables.$gray-light;
+    font-size: 0.95rem;
+
+    &:focus {
+      outline: none;
+      border-color: variables.$blue;
+    }
+  }
+
+  button {
+    grid-column: span 2;
+    margin-top: 6px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: variables.$blue;
+    color: variables.$white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: variables.$blue-dark;
+    }
+  }
+}
+
+/* =========================
+   LISTA
+========================= */
+#budget-list {
+  list-style: none;
+  margin-top: 20px;
+}
+
+.budget-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: variables.$gray-lighter;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+
+  span {
+    line-height: 1.4;
+  }
+
+  button {
+    background: transparent;
+    border: none;
+    color: variables.$red;
+    font-size: 0.9rem;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.empty {
+  text-align: center;
+  color: variables.$gray-lightest;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}

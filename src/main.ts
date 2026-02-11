@@ -1,5 +1,5 @@
-import './style.css'
-import type { BudgetItem, BudgetList } from './models';
+import './style.scss';
+import type { IBudgetItem, BudgetList } from './models';
 
 const form = document.getElementById("budget-form") as HTMLFormElement;
 const list = document.getElementById("budget-list") as HTMLUListElement;
@@ -44,7 +44,7 @@ fetch("categories.json")
 form.addEventListener("submit", (e: SubmitEvent) => {
   e.preventDefault();
 
-  const item: BudgetItem = {
+  const item: IBudgetItem = {
     id: Date.now(),
     description: descriptionInput.value,
     amount: Number(amountInput.value),
@@ -64,7 +64,7 @@ form.addEventListener("submit", (e: SubmitEvent) => {
 function render(): void {
   list.innerHTML = "";
 
-  budgetItems.forEach((item: BudgetItem) => {
+  budgetItems.forEach((item: IBudgetItem) => {
     const li = document.createElement("li");
     li.className = "budget-item";
 
@@ -103,7 +103,7 @@ function removeItem(id: number): void {
 function updateBalance(): void {
   let balance = 0;
 
-  budgetItems.forEach((item: BudgetItem) => {
+  budgetItems.forEach((item: IBudgetItem) => {
     balance += item.type === "income" ? item.amount : -item.amount;
   });
 

@@ -1,13 +1,17 @@
-import './style.scss';
-import type { IBudgetItem, BudgetList } from './models';
+import "./style.scss";
+import type { IBudgetItem, BudgetList } from "./models";
 
 const form = document.getElementById("budget-form") as HTMLFormElement;
 const list = document.getElementById("budget-list") as HTMLUListElement;
 const balanceE1 = document.getElementById("balance") as HTMLParagraphElement;
 const categorySelect = document.getElementById("category") as HTMLSelectElement;
-const emptyMessage = document.getElementById("empty-message") as HTMLParagraphElement;
+const emptyMessage = document.getElementById(
+  "empty-message",
+) as HTMLParagraphElement;
 
-const descriptionInput = document.getElementById("description") as HTMLInputElement;
+const descriptionInput = document.getElementById(
+  "description",
+) as HTMLInputElement;
 const amountInput = document.getElementById("amount") as HTMLInputElement;
 const typeSelect = document.getElementById("type") as HTMLSelectElement;
 
@@ -15,7 +19,7 @@ const typeSelect = document.getElementById("type") as HTMLSelectElement;
    State + Local Storage
 ===================== */
 let budgetItems: BudgetList = JSON.parse(
-  localStorage.getItem("budget") || "[]"
+  localStorage.getItem("budget") || "[]",
 );
 
 /* =====================
@@ -35,7 +39,6 @@ fetch("categories.json")
   })
   .catch((error) => {
     console.error("Fel vid hämtning av kategorier:", error);
-    
   });
 
 /* =====================
@@ -89,7 +92,7 @@ function render(): void {
    Radera post
 ===================== */
 function removeItem(id: number): void {
-  budgetItems = budgetItems.filter(function(item) {
+  budgetItems = budgetItems.filter(function (item) {
     return item.id !== id;
   });
 
@@ -101,7 +104,7 @@ function removeItem(id: number): void {
    Beräkna balans
 ===================== */
 function updateBalance(): void {
-  let balance = 0;
+  let balance: number = 0;
 
   budgetItems.forEach((item: IBudgetItem) => {
     balance += item.type === "income" ? item.amount : -item.amount;

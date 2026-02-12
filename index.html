@@ -16,8 +16,13 @@
       </section>
 
       <form id="budget-form">
-        <input type="text" id="description" placeholder="Beskrivning" required/>
-        <input type="number" id="amount" placeholder="Belopp" required/>
+        <input
+          type="text"
+          id="description"
+          placeholder="Beskrivning"
+          required
+        />
+        <input type="number" id="amount" placeholder="Belopp" required />
 
         <select id="category">
           <!-- Kategorier laddas från JSON -->
@@ -34,7 +39,7 @@
       <ul id="budget-list"></ul>
       <p class="empty" id="empty-message">Inga poster ännu</p>
     </main>
-    
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

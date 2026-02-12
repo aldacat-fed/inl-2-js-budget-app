@@ -9,7 +9,13 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   background: linear-gradient(135deg, #eef2f3, #d9e2ec);
   min-height: 100vh;
   padding: 32px;
@@ -164,4 +170,4 @@ form button:hover {
   form button {
     grid-column: span 1;
   }
-}/*# sourceMappingURL=style.css.map */
+} /*# sourceMappingURL=style.css.map */

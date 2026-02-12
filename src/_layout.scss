@@ -1,11 +1,17 @@
 @use "./variables";
 
 body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(135deg, variables.$bg-start, variables.$bg-end);
-    min-height: 100vh;
-    padding: 32px;
-    color: variables.$gray;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background: linear-gradient(135deg, variables.$bg-start, variables.$bg-end);
+  min-height: 100vh;
+  padding: 32px;
+  color: variables.$gray;
 }
 
 .container {
